@@ -11,6 +11,7 @@ namespace Audio
         [field: SerializeField] public AudioClip ClearSound { get; private set; }
         [field: SerializeField] public AudioClip CoinSound { get; private set; }
         [field: SerializeField] public AudioClip EggPlaceSound { get; private set; }
+        [field: SerializeField] public AudioClip EggsOnFireSound { get; private set; }
         [field: SerializeField] public AudioClip LoseSound { get; private set; }
         [field: SerializeField] public AudioClip MagnetSound { get; private set; }
         [field: SerializeField] public AudioClip SpawnEggSound { get; private set; }

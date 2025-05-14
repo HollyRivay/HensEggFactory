@@ -56,6 +56,7 @@ namespace Game.Eggs
                         continue;
                     
                     Egg egg = _diContainer.InstantiatePrefabForComponent<Egg>(eggPrefab, eggParents[i]);
+                    egg.transform.localScale = Vector3.one;
                     egg.SetSprite(_randomEggSprites[Random.Range(0, _randomEggSprites.Length)]);
 
                     _audioSoundsHolder.PlaySound(_audioSoundsHolder.SpawnEggSound);

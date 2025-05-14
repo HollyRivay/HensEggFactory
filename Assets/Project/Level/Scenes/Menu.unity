@@ -7229,6 +7229,7 @@ MonoBehaviour:
   <ClearSound>k__BackingField: {fileID: 8300000, guid: ca7782ed6ef245c4facd313f65f0a49f, type: 3}
   <CoinSound>k__BackingField: {fileID: 8300000, guid: 9058d82a27d93c54ab076c220e54d471, type: 3}
   <EggPlaceSound>k__BackingField: {fileID: 8300000, guid: 770d0211edeb06c4e9c4602734a2fc33, type: 3}
+  <EggsOnFireSound>k__BackingField: {fileID: 8300000, guid: 681b794525e98b145992cb8efeb17a30, type: 3}
   <LoseSound>k__BackingField: {fileID: 8300000, guid: 0feb4abc1f27dea4a9aeef9b6836f3e1, type: 3}
   <MagnetSound>k__BackingField: {fileID: 8300000, guid: d37dda3eb7814324fa3ab3be4792fa1b, type: 3}
   <SpawnEggSound>k__BackingField: {fileID: 8300000, guid: dda39fd7d3f0a9947b33cc5441eaf2d4, type: 3}

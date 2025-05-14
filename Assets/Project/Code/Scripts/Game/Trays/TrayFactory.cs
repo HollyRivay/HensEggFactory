@@ -48,8 +48,12 @@ namespace Game.Trays
             
             while (true)
             {
+                if (!enabled)
+                    break;
+                
                 CurrentTray = _diContainer.InstantiatePrefabForComponent<Tray>(trayPrefab, 
                     trayStartMovePoint.position, trayPrefab.transform.rotation, trayParent);
+                CurrentTray.transform.localScale = Vector3.one;
                 CurrentTray.SetSprite(traySprites[Random.Range(0, traySprites.Length)]);
 
                 CurrentTray.OnSlotOccupied += () =>
