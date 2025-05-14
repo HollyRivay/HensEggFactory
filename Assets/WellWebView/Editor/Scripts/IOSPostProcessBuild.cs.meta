@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 562feb706c16446c2b089c14f6ddf9a7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 195176
+  packageName: WellWebView
+  packageVersion: 1.8.1
+  assetPath: Assets/WellWebView/Editor/Scripts/IOSPostProcessBuild.cs
+  uploadId: 663291

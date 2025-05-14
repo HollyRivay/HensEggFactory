@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: d1d2ce179b7eb8a42b5eeb98c28c0786
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 195176
+  packageName: WellWebView
+  packageVersion: 1.8.1
+  assetPath: Assets/WellWebView/Example/Scripts/LoadExample.cs
+  uploadId: 663291

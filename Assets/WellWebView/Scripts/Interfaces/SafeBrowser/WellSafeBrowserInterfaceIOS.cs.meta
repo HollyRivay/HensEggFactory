@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 04edbae7025f7d74ba3996939a8dc185
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 195176
+  packageName: WellWebView
+  packageVersion: 1.8.1
+  assetPath: Assets/WellWebView/Scripts/Interfaces/SafeBrowser/WellSafeBrowserInterfaceIOS.cs
+  uploadId: 663291

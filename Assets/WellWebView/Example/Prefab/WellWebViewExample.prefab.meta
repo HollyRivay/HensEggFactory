@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2bcf23d4a206dbf4c944add264b606ea
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 195176
+  packageName: WellWebView
+  packageVersion: 1.8.1
+  assetPath: Assets/WellWebView/Example/Prefab/WellWebViewExample.prefab
+  uploadId: 663291
