@@ -42,6 +42,7 @@ namespace Game.Money
                 
                 GameObject coinObject = coinInstance.gameObject;
                 Transform coinTransform = coinObject.transform;
+                coinTransform.localScale = Vector3.one;
                 coinTransform.SetSiblingIndex(0);
 
                 Vector3 lowerPointPos = lowerHeightPoint.position;

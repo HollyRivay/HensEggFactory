@@ -48,7 +48,7 @@ namespace Game.Eggs
                 return;
             
             Touch touch = Input.GetTouch(0);
-            transform.position = touch.position;
+            transform.position = new Vector3(touch.position.x, touch.position.y, 0);
         }
 
         void IPointerDownHandler.OnPointerDown(PointerEventData eventData)

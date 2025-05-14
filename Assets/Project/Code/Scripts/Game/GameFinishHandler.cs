@@ -20,6 +20,8 @@ namespace Game
         
         [Title("References")]
         [SerializeField] private Transform loseScreen;
+        [SerializeField] private ParticleSystem loseParticleSystem;
+        [SerializeField] private Canvas canvas;
         [Space]
         [SerializeField] private Transform winScreen;
         [SerializeField] private TextMeshProUGUI collectedMoneyAmountText;
@@ -39,6 +41,11 @@ namespace Game
             _levelData = levelData;
             _moneyCoinsFactory = moneyCoinsFactory;
             _audioSoundsHolder = audioSoundsHolder;
+        }
+
+        private void Awake()
+        {
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         }
 
         private void Start()
@@ -72,13 +79,19 @@ namespace Game
                 }
                 else
                 {
-                    Time.timeScale = 0;
+                    Time.timeScale = 1;
+                    _trayFactory.enabled = false;
+
+                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
                     
                     loseScreen.DoShowScreen();
+                    
+                    loseParticleSystem.Play();
                     
                     OnLose?.Invoke();
                     OnFinish?.Invoke();
                     
+                    _audioSoundsHolder.PlaySound(_audioSoundsHolder.EggsOnFireSound);
                     _audioSoundsHolder.PlaySound(_audioSoundsHolder.LoseSound);
                 }
             };
