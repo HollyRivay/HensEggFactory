@@ -958,11 +958,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: 6244ebde-408a-4e47-9fa7-88161ed927a5
+  cloudProjectId: e70f5e8e-9013-462f-8990-9cc09983169f
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Splash Crush
-  organizationId: holly-rivay-as-publisher
+  projectName: Hens Egg Factory
+  organizationId: nagebator_9000
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}

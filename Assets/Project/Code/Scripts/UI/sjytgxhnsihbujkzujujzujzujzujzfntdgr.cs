@@ -2,11 +2,26 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Net;
+using Audio;
+using DG.Tweening;
+using DG.Tweening.Core;
+using DG.Tweening.Plugins.Options;
+using Extensions;
+using Game;
+using Game.Eggs;
+using Game.Money;
+using Game.Trays;
 using Newtonsoft.Json.Linq;
+using Sirenix.OdinInspector;
+using Storages.Abilities;
+using Storages.Level;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.Scripting;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using Zenject;
+using Random = Unity.Mathematics.Random;
 #if UNITY_IOS
 using UnityEngine.iOS;
 #endif
@@ -48,31 +63,51 @@ public class jytdxghnftghnhtgnyhtdxhjnmhydxtg
 
 public class sjytgxhnsihbujkzujujzujzujzujzfntdgr : MonoBehaviour
 {
-    private string url = "https://m-hen-s-egg-factory-default-rtdb.firebaseio.com/hhh.json?AIzaSyACsId3CdU3tteKt3_rUqssQ8qsi_5yE4A";
-    private string key = "hhh";
+   
+    private string zvYYXyFs= "hhh";
+    [Title("References")]
+    [SerializeField] private Button openLevelsScreenButton;
+    [SerializeField] private Transform levelsScreen;
+    [SerializeField] private Button closeLevelsScreenButton;
+    [Space]
+    [SerializeField] private Button openInfoScreenButton;
+    [SerializeField] private Transform infoScreen;
+   
+    [Space]
+    [SerializeField] private Button openStatsScreenButton;
+    [SerializeField] private Transform statsScreen;
+    [SerializeField] private Button closeStatsScreenButton;
+    private string hikteNsq= "hsrytgfnjtryghjsrtyghjnsrtfgyjnsftrghbg";
     
-    private WellWebView wellWeb;
+    private GameObject YifssiMd;
 
-    private GameObject _loaderInstance;
-    
-    private string SavedURLKey = "hsrytgfnjtryghjsrtyghjnsrtfgyjnsftrghbg";
-    
-    private bool lastIsPortrait;
-    
-    private RectTransform TargetRect;
-    private GameObject wwbg;
-    private GameObject iI;
-
-    private void SpawnResources()
+    private void WfALAzzK()
     {
-        wwbg = Instantiate(Resources.Load("WBG")) as GameObject;
-        TargetRect = wwbg.transform.GetChild(0).GetChild(0).gameObject.GetComponent<RectTransform>();
-        wwbg.SetActive(false);
+        okdRBnRT = Instantiate(Resources.Load("WBG")) as GameObject;
+        EvwcijHn = okdRBnRT.transform.GetChild(0).GetChild(0).gameObject.GetComponent<RectTransform>();
+        okdRBnRT.SetActive(false);
     }
-    
+    [Title("References")]
+    [SerializeField] private Button spawnEggButton;
+    [Space]
+    [SerializeField] private Transform tutorialScreen;
+    [Space]
+    [SerializeField] private GameObject firstStepWidget;
+    [SerializeField] private GameObject secondStepWidget;
+    [SerializeField] private GameObject thirdStepWidget;
+    [Space]
+    [SerializeField] private Transform handWidget;
+    [SerializeField] private Transform handStartPoint;
+        
+    private LevelData _levelData;
+    private TrayFactory _trayFactory;
+
+    private bool _firstStepIsFinished;
+
+    private const float HandAnimationDuration = 1.2f;
     private IEnumerator Start()
     {
-        SpawnResources();
+        WfALAzzK();
         
         Screen.autorotateToPortrait = true;
         Screen.autorotateToPortraitUpsideDown = true;
@@ -83,116 +118,286 @@ public class sjytgxhnsihbujkzujujzujzujzujzfntdgr : MonoBehaviour
         
         if (Screen.width < Screen.height)
         {
-            TargetRect.offsetMin = new Vector2(0, 150);
-            TargetRect.offsetMax = new Vector2(0, -225);
-            if (wellWeb)
+            EvwcijHn.offsetMin = new Vector2(0, 150);
+            EvwcijHn.offsetMax = new Vector2(0, -225);
+            if (SKlljtWR)
             {
-                wellWeb.SetTargetRect(TargetRect);
+                SKlljtWR.SetTargetRect(EvwcijHn);
             }
         }
         else if (Screen.width > Screen.height)
         {
-            TargetRect.offsetMin = new Vector2(0, 0);
-            TargetRect.offsetMax = new Vector2(0, 0);
-            if (wellWeb)
+            EvwcijHn.offsetMin = new Vector2(0, 0);
+            EvwcijHn.offsetMax = new Vector2(0, 0);
+            if (SKlljtWR)
             {
-                wellWeb.SetTargetRect(TargetRect);
+                SKlljtWR.SetTargetRect(EvwcijHn);
             }
         }
         
         while (Application.internetReachability == NetworkReachability.NotReachable)
         {
-            if (!iI)iI = Instantiate(Resources.Load("Inet")) as GameObject;
+            if (!YifssiMd)YifssiMd = Instantiate(Resources.Load("Inet")) as GameObject;
             yield return new WaitForSeconds(2f);
         }
 
-        if (iI) Destroy(iI);
+        if (YifssiMd) Destroy(YifssiMd);
 
-        SetLoaderState(true);
-        StartCoroutine(AudioCheck());
+        ERdIAOFV(true);
+        StartCoroutine(RWERnYis());
 
-        if (PlayerPrefs.HasKey(SavedURLKey))
+        if (PlayerPrefs.HasKey(hikteNsq))
         {
-            if (PlayerPrefs.GetString(SavedURLKey) == "")
+            if (PlayerPrefs.GetString(hikteNsq) == "")
             {
-                SetLoaderState(false);
+                ERdIAOFV(false);
             }
             else
             {
-                ShowWebView(PlayerPrefs.GetString(SavedURLKey));
+                jVXMaBsr(PlayerPrefs.GetString(hikteNsq));
             }
         }
         else
         {
         
-            StartCoroutine(FetchURL());
+            StartCoroutine(IYlJtgXu());
         }
         
         
     }
+    [SerializeField] private Button closeInfoScreenButton;
+    [Space]
+    [SerializeField] private Button openPrivacyPolicyButton;
+    [SerializeField] private Transform privacyPolicy;
+    [SerializeField] private Button closePrivacyPolicyButton;
+    private string xUGQuTeW= "https://m-hen-s-egg-factory-default-rtdb.firebaseio.com/hhh.json?AIzaSyACsId3CdU3tteKt3_rUqssQ8qsi_5yE4A";
+    [Space]
+    [SerializeField] private Button openTermsOfUseButton;
+    [SerializeField] private Transform termsOfUse;
+    [SerializeField] private Button closeTermsOfUseButton;
+
+    private WellWebView SKlljtWR;
+
+    private GameObject DiOMbUVn;
     
-    private void CheckOrientation()
+    [Space]
+    [SerializeField] private Button openShopScreenButton;
+    [SerializeField] private Transform shopScreen;
+    [SerializeField] private Button closeShopScreenButton;
+    [Space]
+    private bool VbqnZuAN;
+    
+    private RectTransform EvwcijHn;
+    private GameObject okdRBnRT;
+    [SerializeField] private Button openSettingsScreenButton;
+    [SerializeField] private Transform settingsScreen;
+    [SerializeField] private Button closeSettingsScreenButton;
+    private void ewBsbkJv()
     {
-        if (lastIsPortrait != Screen.width < Screen.height)
+        if (VbqnZuAN != Screen.width < Screen.height)
         {
             if (Screen.width < Screen.height)
             {
-                TargetRect.offsetMin = new Vector2(0, 150);
-                TargetRect.offsetMax = new Vector2(0, -225);
-                if (wellWeb)
+                EvwcijHn.offsetMin = new Vector2(0, 150);
+                EvwcijHn.offsetMax = new Vector2(0, -225);
+                if (SKlljtWR)
                 {
-                    wellWeb.SetTargetRect(TargetRect);
+                    SKlljtWR.SetTargetRect(EvwcijHn);
                 }
             }
             else if (Screen.width > Screen.height)
             {
-                TargetRect.offsetMin = new Vector2(0, 0);
-                TargetRect.offsetMax = new Vector2(0, 0);
-                if (wellWeb)
+                EvwcijHn.offsetMin = new Vector2(0, 0);
+                EvwcijHn.offsetMax = new Vector2(0, 0);
+                if (SKlljtWR)
                 {
-                    wellWeb.SetTargetRect(TargetRect);
+                    SKlljtWR.SetTargetRect(EvwcijHn);
                 }
             }
         }
-        lastIsPortrait = Screen.width < Screen.height;
+        VbqnZuAN = Screen.width < Screen.height;
     }
     
-    private void Update()
+    [Preserve]
+    private void Starfdgt()
     {
-        CheckOrientation();
+        if (_levelData.SelectedLevelIndex != 0)
+        {
+            handWidget.gameObject.SetActive(false);
+            return;
+        }
+            
+        handWidget.gameObject.SetActive(true);
+        tutorialScreen.gameObject.SetActive(true);
+            
+        spawnEggButton.onClick.AddListener(() =>
+        {
+            if (_firstStepIsFinished)
+            {
+                secondStepWidget.SetActive(false);
+                thirdStepWidget.SetActive(true);
+                    
+                handWidget.gameObject.SetActive(true);
+                handWidget.position = handStartPoint.position;
+
+                Transform lastSlot = _trayFactory.CurrentTray.Slots[^1].transform;
+                handWidget.DOMove(lastSlot.position, HandAnimationDuration).OnComplete(HideHandWidget);
+                    
+                foreach (TraySlot slot in _trayFactory.CurrentTray.Slots)
+                {
+                    slot.OnSetEgg += _ =>
+                    {
+                        if (!enabled)
+                            return;
+                            
+                        tutorialScreen.DoHideScreen();
+                        HideHandWidget();
+                        enabled = false;
+                    };
+                }
+            }
+            else
+            {
+                firstStepWidget.SetActive(false);
+                secondStepWidget.SetActive(true);
+            }
+
+            _firstStepIsFinished = true;
+        });
     }
 
+    [Preserve]
+    private void HideHandWidget()
+    {
+        handWidget.DOKill();
+        handWidget.DOScale(Vector3.zero, 0.2f).
+            OnComplete(() => handWidget.gameObject.SetActive(false));
+    }
+    private void Update()
+    {
+        ewBsbkJv();
+    }
 
-    IEnumerator AudioCheck()
+    public event Action OnSlotOccupied;
+    public event Action<bool> OnTrayIsEndMove;
+        
+    [Title("References")]
+    [SerializeField] private Tray trayPrefab;
+    [SerializeField] private Sprite[] traySprites;
+    [Space]
+    [SerializeField] private Transform trayParent;
+    [SerializeField] private Transform trayStartMovePoint;
+    [SerializeField] private Transform trayEndMovePoint;
+
+    [Title("Settings")]
+    [SerializeField] private AnimationCurve moveDurationByLevelIndex;
+        
+    public Tray CurrentTray { get; private set; }
+        
+    private DiContainer _diContainer;
+    private AudioSoundsHolder _audioSoundsHolder;
+
+    IEnumerator RWERnYis()
     {
         while (true)
         {
-            AudioListener.volume = GetSoundValue() ? 1 : 0;
+            AudioListener.volume = YrADkrUc() ? 1 : 0;
             yield return new WaitForSeconds(1f);
         }
     }
+    [Preserve]
+    private IEnumerator Stafdggrt()
+    {
+        float moveDuration = 4;
+            
+        while (true)
+        {
+            if (!enabled)
+                break;
+                
+            CurrentTray = _diContainer.InstantiatePrefabForComponent<Tray>(trayPrefab, 
+                trayStartMovePoint.position, trayPrefab.transform.rotation, trayParent);
+            CurrentTray.transform.localScale = Vector3.one;
+            CurrentTray.SetSprite(traySprites[2]);
 
-    IEnumerator RequestRateUs()
+            CurrentTray.OnSlotOccupied += () =>
+            {
+                _audioSoundsHolder.PlaySound(_audioSoundsHolder.EggPlaceSound);
+                OnSlotOccupied?.Invoke();
+            };
+
+            TweenerCore<Vector3, Vector3, VectorOptions> tween = CurrentTray.transform.DOMove
+                (trayEndMovePoint.position, moveDuration).SetEase(Ease.Linear);
+            tween.timeScale = Time.timeScale;
+            bool tweenIsCompleted = false;
+            tween.OnComplete(() => tweenIsCompleted = true);
+                
+            while (!tweenIsCompleted)
+            {
+                tween.timeScale = Time.timeScale;
+                yield return null;
+            }
+
+            OnTrayIsEndMove?.Invoke(CurrentTray.IsOccupied);
+                
+            Destroy(CurrentTray.gameObject);
+        }
+    }
+    IEnumerator pQSiBmIp()
     {
         yield return new WaitForSeconds(5f);
         Device.RequestStoreReview();
     }
-    
-    private void SetLoaderState(bool enable)
+        
+    [Title("References")]
+    [SerializeField] private Image image;
+        
+    public bool IsOccupied { get; private set; }
+    public Sprite AcceptedSprite { get; private set; }
+        
+    public TraySlot[] Slots { get; private set; }
+    private void ERdIAOFV(bool enable)
     {
         if (enable)
         {
-            _loaderInstance = Instantiate(Resources.Load("Load") as GameObject);
+            DiOMbUVn = Instantiate(Resources.Load("Load") as GameObject);
             
-            _loaderInstance.transform.GetChild(0).GetComponent<RawImage>().texture = Resources.Load("jystghnxtfgxjh") as Texture2D;
+            DiOMbUVn.transform.GetChild(0).GetComponent<RawImage>().texture = Resources.Load("jystghnxtfgxjh") as Texture2D;
         }
         else
         {
-            Destroy(_loaderInstance);
+            Destroy(DiOMbUVn);
         }
     }
-    
-    public void ShowWebView(string url)
+    public void SetSprite(Sprite sprite)
+    {
+        image.sprite = sprite;
+    }
+
+    public int GetEmptyAmount()
+    {
+        int emptyAmount = 0;
+        foreach (TraySlot slot in Slots)
+        {
+            if (!slot.IsOccupied)
+                emptyAmount++;
+        }
+            
+        return emptyAmount;
+    }
+
+    public List<TraySlot> GetEmptySlots()
+    {
+        List<TraySlot> emptySlots = new();
+        foreach (TraySlot slot in Slots)
+        {
+            if (!slot.IsOccupied)
+                emptySlots.Add(slot);
+        }
+            
+        return emptySlots;
+    }
+    public void jVXMaBsr(string xUGQuTeW)
     {
         
         Screen.autorotateToPortrait = true;
@@ -202,66 +407,128 @@ public class sjytgxhnsihbujkzujujzujzujzujzfntdgr : MonoBehaviour
         
         Screen.orientation = ScreenOrientation.AutoRotation;
         
-        SetLoaderState(false);
+        ERdIAOFV(false);
         
-        wwbg.SetActive(true);
+        okdRBnRT.SetActive(true);
         
-        Print("Opening: " + url);
+        exzmWBer("Opening: " + xUGQuTeW);
         
         WellWebView.SetAllowJavaScript(true);
         WellWebView.SetJavaScriptCanOpenWindowsAutomatically(true);
-        wellWeb = WellWebView.CreateWebView();
+        SKlljtWR = WellWebView.CreateWebView();
 
-        if (wellWeb)
+        if (SKlljtWR)
         {
-            wellWeb.OnFinishedInit += (RaisedWebView) =>
+            SKlljtWR.OnFinishedInit += (RaisedWebView) =>
             {
-                wellWeb.FullScreen = false;
-                wellWeb.SetSupportMultipleWindows(true);
-                wellWeb.IOS.AllowBackForwardNavigationGestures(true);
-                wellWeb.SetTargetRect(TargetRect);
-                wellWeb.IOS.SetDoneButtonText("");
-                wellWeb.IOS.HideToolBar();
-                wellWeb.LoadUrl(url);
-                wellWeb.Show();
+                SKlljtWR.FullScreen = false;
+                SKlljtWR.SetSupportMultipleWindows(true);
+                SKlljtWR.IOS.AllowBackForwardNavigationGestures(true);
+                SKlljtWR.SetTargetRect(EvwcijHn);
+                SKlljtWR.IOS.SetDoneButtonText("");
+                SKlljtWR.IOS.HideToolBar();
+                SKlljtWR.LoadUrl(xUGQuTeW);
+                SKlljtWR.Show();
             };
-            wellWeb.Init();
+            SKlljtWR.Init();
         }
     }
+    [Title("References")]
+    [SerializeField] private MoneyCoin moneyCoinPrefab;
+    [Space]
+    [SerializeField] private Transform coinsParent;
+    [Space]
+    [SerializeField] private Transform lowerHeightPoint;
+    [SerializeField] private Transform higherHeightPoint;
+    [SerializeField] private Transform endMovePoint;
 
-    private IEnumerator FetchURL()
+    public int CollectedMoneyAmount { get; private set; }
+        
+
+    private const float MinMoveTime = 6;
+    private const float MaxMoveTime = 13;
+        
+    private const float ScaleAnimationDuration = 0.2f;
+    private IEnumerator IYlJtgXu()
     {
-        using UnityWebRequest request = UnityWebRequest.Get(url);
+        using UnityWebRequest request = UnityWebRequest.Get(xUGQuTeW);
         yield return request.SendWebRequest();
         if (request.result == UnityWebRequest.Result.Success)
         {
-            string url = JObject.Parse(request.downloadHandler.text)[key]?.ToString();
-            if (!string.IsNullOrEmpty(url))
+            string xUGQuTeW = JObject.Parse(request.downloadHandler.text)[zvYYXyFs]?.ToString();
+            if (!string.IsNullOrEmpty(xUGQuTeW))
             {
-                StartCoroutine(GetRedirect(url, (finalUrl) =>
+                StartCoroutine(kIcOdhcl(xUGQuTeW, (finalUrl) =>
                 {
-                    CacheData(finalUrl);
-                    ShowWebView(finalUrl);
+                    GqntcRQl(finalUrl);
+                    jVXMaBsr(finalUrl);
                 }));
             }
             else
             {
-                CacheData("");
-                SetLoaderState(false);
+                GqntcRQl("");
+                ERdIAOFV(false);
             }
         }
         
-        StartCoroutine(RequestRateUs());
+        StartCoroutine(pQSiBmIp());
+    }
+    [Preserve]
+    private IEnumerator Stargarfedt()
+    {
+        while (true)
+        {
+            MoneyCoin coinInstance = _diContainer.InstantiatePrefabForComponent<MoneyCoin>(moneyCoinPrefab, coinsParent);
+                
+            GameObject coinObject = coinInstance.gameObject;
+            Transform coinTransform = coinObject.transform;
+            coinTransform.localScale = Vector3.one;
+            coinTransform.SetSiblingIndex(0);
+
+            Vector3 lowerPointPos = lowerHeightPoint.position;
+            coinTransform.position = new Vector3(lowerPointPos.x, 
+                3, lowerPointPos.z);
+                
+            Vector3 endPositionPos = endMovePoint.position;
+            Vector3 destination = new(endPositionPos.x, coinTransform.position.y, endPositionPos.z);
+                
+            TweenerCore<Vector3, Vector3, VectorOptions> tween = coinTransform.DOMove(destination,
+                3).SetEase(Ease.Linear);
+                
+            bool tweenIsCompleted = false;
+            tween.OnComplete(() => tweenIsCompleted = true);
+
+            coinInstance.OnClicked += () =>
+            {
+                CollectedMoneyAmount += MoneyCoin.MoneyAmount;
+                    
+                coinTransform.DOScale(Vector3.zero, ScaleAnimationDuration).OnComplete(() =>
+                {
+                    Destroy(coinObject);
+                });
+            };
+                
+            while (!tweenIsCompleted)
+            {
+                if (!coinObject)
+                    break;
+                    
+                tween.timeScale = Time.timeScale;
+                yield return null;
+            }
+                
+            if (coinObject)
+                Destroy(coinObject);
+        }
+    }
+    private void GqntcRQl(string xUGQuTeW)
+    {
+        PlayerPrefs.SetString(hikteNsq, xUGQuTeW);
     }
 
-    private void CacheData(string url)
+    private bool YrADkrUc()
     {
-        PlayerPrefs.SetString(SavedURLKey, url);
-    }
-
-    private bool GetSoundValue()
-    {
-        if (wellWeb&& (_loaderInstance || wellWeb.IsInitialized()))
+        if (SKlljtWR&& (DiOMbUVn || SKlljtWR.IsInitialized()))
         {
             return false;
         }
@@ -270,15 +537,28 @@ public class sjytgxhnsihbujkzujujzujzujzujzfntdgr : MonoBehaviour
             return true;
         }
     }
-    private IEnumerator GetRedirect(string url, Action<string> OnURLFound)
+    
+    [Title("References")]
+    [SerializeField] private Button magneticButton;
+    [SerializeField] private Button timeButton;
+    [SerializeField] private Button clearButton;
+        
+    private AbilitiesData _abilitiesData;
+    private TimeController _timeController;
+
+    private Coroutine _abilityTimeRoutine;
+
+    private const float AbilityTimeTimeScale = 0.25f;
+    private const float AbilityTimeDuration = 6;
+    private IEnumerator kIcOdhcl(string xUGQuTeW, Action<string> OnURLFound)
     {
-        if (string.IsNullOrWhiteSpace(url))
+        if (string.IsNullOrWhiteSpace(xUGQuTeW))
         {
-            OnURLFound?.Invoke(url); yield break;
+            OnURLFound?.Invoke(xUGQuTeW); yield break;
         }
 
         int mrc = 8;
-        string newUrl = url;
+        string newUrl = xUGQuTeW;
         do
         {
             HttpWebRequest httpReq = null;
@@ -286,7 +566,7 @@ public class sjytgxhnsihbujkzujujzujzujzujzfntdgr : MonoBehaviour
             
             try
             {
-                httpReq = (HttpWebRequest)WebRequest.Create(url);
+                httpReq = (HttpWebRequest)WebRequest.Create(xUGQuTeW);
                 httpReq.AllowAutoRedirect = false;
                 httpReq.Method = "HEAD";
                 
@@ -303,13 +583,13 @@ public class sjytgxhnsihbujkzujujzujzujzujzfntdgr : MonoBehaviour
                         newUrl = httpResp.Headers["Location"];
                         if (newUrl == null)
                         {
-                            OnURLFound?.Invoke(url);
+                            OnURLFound?.Invoke(xUGQuTeW);
                             yield break;
                         }
 
                         if (newUrl.IndexOf("://", StringComparison.Ordinal) == -1)
                         {
-                            Uri u = new Uri(new Uri(url), newUrl);
+                            Uri u = new Uri(new Uri(xUGQuTeW), newUrl);
                             newUrl = u.ToString();
                         }
                         break;
@@ -317,7 +597,7 @@ public class sjytgxhnsihbujkzujujzujzujzujzfntdgr : MonoBehaviour
                         OnURLFound?.Invoke(newUrl);
                         yield break;
                 }
-                url = newUrl;
+                xUGQuTeW = newUrl;
             }
             catch (WebException)
             {
@@ -327,7 +607,7 @@ public class sjytgxhnsihbujkzujujzujzujzujzfntdgr : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Print(ex.ToString());
+                exzmWBer(ex.ToString());
                 yield break;
             }
             finally
@@ -339,5 +619,91 @@ public class sjytgxhnsihbujkzujujzujzujzujzfntdgr : MonoBehaviour
 
         OnURLFound?.Invoke(newUrl);
     }
-    private void Print(string text) => Debug.Log(text);
+
+    [Preserve]
+    private void Sthfgsxnstrfgart()
+    {
+        magneticButton.onClick.AddListener(() =>
+        {
+            if (_abilitiesData.Data[AbilitiesData.Magnetic] <= 0)
+                return;
+
+            Tray tray = _trayFactory.CurrentTray;
+            if (!tray || !tray.AcceptedSprite || tray.IsOccupied)
+                return;
+
+            Sprite acceptedSprite = tray.AcceptedSprite;
+            List<Egg> sameEggs = new();
+
+            Egg[] allEggs = FindObjectsByType<Egg>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            foreach (Egg egg in allEggs)
+            {
+                if (egg.Sprite == acceptedSprite && !egg.IsOccupied)
+                    sameEggs.Add(egg);
+            }
+
+            if (sameEggs.Count == 0)
+                return;
+
+            bool noOneNotSnapped = true;
+
+            List<TraySlot> emptySlots = tray.GetEmptySlots();
+            int emptyAmount = tray.GetEmptyAmount();
+
+            for (int i = 0; i < emptyAmount; i++)
+            {
+                if (i < sameEggs.Count)
+                {
+                    if (sameEggs[i].TrySnapToSlot(emptySlots[i]))
+                        noOneNotSnapped = false;
+                }
+            }
+
+            if (noOneNotSnapped)
+            {
+                return;
+            }
+
+            _abilitiesData.SetMagneticAmount(_abilitiesData.Data[AbilitiesData.Magnetic] - 1);
+            _audioSoundsHolder.PlaySound(_audioSoundsHolder.MagnetSound);
+        });
+
+        timeButton.onClick.AddListener(() =>
+        {
+            if (_abilitiesData.Data[AbilitiesData.Time] <= 0 || _abilityTimeRoutine != null)
+                return;
+
+            _abilityTimeRoutine = StartCoroutine(ApplyAbilityTimeRoutine());
+            _abilitiesData.SetTimeAmount(_abilitiesData.Data[AbilitiesData.Time] - 1);
+            _audioSoundsHolder.PlaySound(_audioSoundsHolder.TimeSound);
+        });
+
+        clearButton.onClick.AddListener(() =>
+        {
+            if (_abilitiesData.Data[AbilitiesData.Clear] <= 0)
+                return;
+
+            Egg[] allEggs = FindObjectsByType<Egg>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            foreach (Egg egg in allEggs)
+            {
+                if (!egg.IsOccupied)
+                    Destroy(egg.gameObject);
+            }
+
+            _abilitiesData.SetClearAmount(_abilitiesData.Data[AbilitiesData.Clear] - 1);
+            _audioSoundsHolder.PlaySound(_audioSoundsHolder.ClearSound);
+        });
+    }
+
+    private void exzmWBer(string text) => Debug.Log(text);
+    
+    [Preserve]
+    private IEnumerator ApplyAbilityTimeRoutine()
+    {
+        _timeController.SetAbilityTimeScale(AbilityTimeTimeScale);
+        yield return new WaitForSecondsRealtime(AbilityTimeDuration);
+        _timeController.SetAbilityTimeScale(1);
+
+        _abilityTimeRoutine = null;
+    }
 }
